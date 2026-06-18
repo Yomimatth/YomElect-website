@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YomElect Electrical Store</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #f5ece0; color: #222; }
+  a { color: inherit; text-decoration: none; }
+
+  nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 2rem; background: #f5ece0;
+    border-bottom: 1px solid #e8d5bc; position: sticky; top: 0; z-index: 100;
+  }
+  .logo { display: flex; align-items: center; gap: 10px; font-size: 1.25rem; font-weight: 700; color: #d48a00; }
+  .logo i { font-size: 1.6rem; color: #f5a800; }
+  nav a.nav-link { font-size: 0.95rem; color: #555; margin-left: 1.5rem; }
+  nav a.nav-link:hover { color: #d48a00; }
+  .nav-cta {
+    margin-left: 1.5rem; background: #f5a800; color: #fff;
+    padding: 0.5rem 1.2rem; border-radius: 8px; font-weight: 600; font-size: 0.95rem;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: #d48a00; }
+
+  .hero {
+    background: #eedfc8; padding: 5rem 2rem 4rem; text-align: center;
+    border-bottom: 1px solid #e8d5bc;
+  }
+  .hero-badge {
+    display: inline-block; background: #fff3cc; color: #c67c00;
+    border: 1px solid #f5c842; border-radius: 20px; padding: 0.3rem 1rem;
+    font-size: 0.85rem; font-weight: 600; margin-bottom: 1.2rem;
+  }
+  .hero h1 { font-size: 2.8rem; font-weight: 800; color: #1a1a1a; line-height: 1.2; margin-bottom: 1rem; }
+  .hero h1 span { color: #f5a800; }
+  .hero p { font-size: 1.15rem; color: #555; max-width: 560px; margin: 0 auto 2rem; line-height: 1.7; }
+  .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: #f5a800; color: #fff; padding: 0.85rem 2rem;
+    border-radius: 10px; font-weight: 700; font-size: 1rem;
+    border: none; cursor: pointer; transition: background 0.2s;
+  }
+  .btn-primary:hover { background: #d48a00; }
+  .btn-secondary {
+    background: #fff; color: #d48a00; padding: 0.85rem 2rem;
+    border-radius: 10px; font-weight: 600; font-size: 1rem;
+    border: 2px solid #f5a800; cursor: pointer; transition: all 0.2s;
+  }
+  .btn-secondary:hover { background: #fffbe6; }
+
+  section { padding: 4rem 2rem; max-width: 1100px; margin: 0 auto; }
+  .section-label { font-size: 0.85rem; font-weight: 700; color: #f5a800; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 0.5rem; }
+  .section-title { font-size: 2rem; font-weight: 800; color: #1a1a1a; margin-bottom: 0.5rem; }
+  .section-sub { font-size: 1rem; color: #666; margin-bottom: 2.5rem; }
+
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
+  .service-card {
+    background: #fff; border: 1.5px solid #f0e0b0; border-radius: 16px;
+    padding: 2rem 1.5rem; transition: box-shadow 0.2s, border-color 0.2s;
+  }
+  .service-card:hover { box-shadow: 0 6px 24px rgba(245,168,0,0.12); border-color: #f5a800; }
+  .service-icon {
+    width: 52px; height: 52px; border-radius: 12px; background: #fffbe6;
+    display: flex; align-items: center; justify-content: center; margin-bottom: 1rem;
+  }
+  .service-icon i { font-size: 1.7rem; color: #f5a800; }
+  .service-card h3 { font-size: 1.1rem; font-weight: 700; color: #1a1a1a; margin-bottom: 0.5rem; }
+  .service-card p { font-size: 0.93rem; color: #666; line-height: 1.6; }
+
+  .pricing-section { background: #eedfc8; padding: 4rem 2rem; border-top: 1px solid #e8d5bc; border-bottom: 1px solid #e8d5bc; }
+  .pricing-inner { max-width: 1100px; margin: 0 auto; }
+  .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
+  .price-card {
+    background: #fff; border: 1.5px solid #f0e0b0; border-radius: 16px;
+    padding: 2rem 1.5rem; text-align: center; position: relative;
+    transition: box-shadow 0.2s;
+  }
+  .price-card.featured { border: 2.5px solid #f5a800; }
+  .price-card:hover { box-shadow: 0 6px 24px rgba(245,168,0,0.14); }
+  .popular-badge {
+    position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+    background: #f5a800; color: #fff; font-size: 0.78rem; font-weight: 700;
+    padding: 0.28rem 1rem; border-radius: 20px; white-space: nowrap;
+  }
+  .price-card h3 { font-size: 1.05rem; font-weight: 700; color: #1a1a1a; margin-bottom: 0.4rem; }
+  .price-amount { font-size: 2.2rem; font-weight: 800; color: #f5a800; margin: 0.5rem 0; }
+  .price-amount span { font-size: 1rem; color: #888; font-weight: 400; }
+  .price-card p { font-size: 0.88rem; color: #666; margin-bottom: 1.2rem; line-height: 1.6; }
+  .price-features { list-style: none; text-align: left; margin-bottom: 1.5rem; }
+  .price-features li { font-size: 0.88rem; color: #444; padding: 0.35rem 0; display: flex; align-items: center; gap: 8px; }
+  .price-features li i { color: #f5a800; font-size: 1rem; }
+
+  .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; }
+  .why-card {
+    background: #eedfc8; border-radius: 14px; padding: 1.5rem;
+    display: flex; gap: 1rem; align-items: flex-start;
+    border: 1px solid #e8d5bc;
+  }
+  .why-icon { font-size: 1.8rem; color: #f5a800; flex-shrink: 0; margin-top: 2px; }
+  .why-card h4 { font-size: 1rem; font-weight: 700; color: #1a1a1a; margin-bottom: 0.3rem; }
+  .why-card p { font-size: 0.88rem; color: #666; line-height: 1.5; }
+
+  .contact-section { background: #f5ece0; padding: 4rem 2rem; }
+  .contact-inner { max-width: 700px; margin: 0 auto; }
+  .contact-inner .section-title, .contact-inner .section-sub { text-align: center; }
+  .contact-inner .section-label { text-align: center; display: block; }
+
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-group.full { grid-column: 1 / -1; }
+  label { font-size: 0.88rem; font-weight: 600; color: #444; }
+  input, select, textarea {
+    padding: 0.7rem 1rem; border: 1.5px solid #e0c070; border-radius: 9px;
+    font-size: 0.95rem; color: #222; background: #fffbe6; font-family: inherit;
+    transition: border-color 0.2s; outline: none;
+  }
+  input:focus, select:focus, textarea:focus { border-color: #f5a800; background: #fff; }
+  textarea { resize: vertical; min-height: 110px; }
+  .submit-btn {
+    width: 100%; background: #f5a800; color: #fff;
+    padding: 0.95rem; border-radius: 10px; font-size: 1.05rem; font-weight: 700;
+    border: none; cursor: pointer; margin-top: 0.5rem; transition: background 0.2s;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .submit-btn:hover { background: #d48a00; }
+  .success-msg {
+    display: none; background: #e6f9ee; border: 1.5px solid #34c774;
+    color: #1a7c44; border-radius: 10px; padding: 1rem 1.2rem;
+    text-align: center; font-weight: 600; margin-top: 1rem;
+  }
+
+  footer { background: #1a1a1a; color: #ccc; padding: 2.5rem 2rem 1.5rem; text-align: center; }
+  .footer-logo { font-size: 1.3rem; font-weight: 800; color: #f5a800; margin-bottom: 0.5rem; }
+  .footer-logo i { margin-right: 6px; }
+  footer p { font-size: 0.9rem; color: #aaa; margin-bottom: 0.3rem; }
+  .footer-links { display: flex; justify-content: center; gap: 1.5rem; margin: 1rem 0; flex-wrap: wrap; }
+  .footer-links a { font-size: 0.88rem; color: #aaa; transition: color 0.2s; }
+  .footer-links a:hover { color: #f5a800; }
+  .footer-bottom { border-top: 1px solid #333; padding-top: 1rem; margin-top: 1rem; font-size: 0.82rem; color: #666; }
+
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 2rem; }
+    .form-grid { grid-template-columns: 1fr; }
+    .form-group.full { grid-column: 1; }
+    nav .nav-link { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo"><i class="ti ti-bolt"></i>YomElect</div>
+  <div>
+    <a href="#services" class="nav-link">Services</a>
+    <a href="#pricing" class="nav-link">Pricing</a>
+    <a href="#contact" class="nav-link">Contact</a>
+    <a href="#contact" class="nav-cta">Book Now</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-badge"><i class="ti ti-shield-check" style="vertical-align:-2px; margin-right:4px"></i> Licensed & Trusted Electricians</div>
+  <h1>Your Friendly<br><span>Electrical Experts</span></h1>
+  <p>From installations to repairs and appliances — we keep your home and business powered up safely and affordably.</p>
+  <div class="hero-btns">
+    <a href="#contact"><button class="btn-primary"><i class="ti ti-calendar-event" style="vertical-align:-2px; margin-right:6px"></i>Book a Service</button></a>
+    <a href="#services"><button class="btn-secondary">See Our Services</button></a>
+  </div>
+</div>
+
+<section id="services">
+  <div class="section-label">What we do</div>
+  <div class="section-title">Everything Electrical, Done Right</div>
+  <div class="section-sub">Professional, safe, and reliable — every time.</div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon"><i class="ti ti-plug"></i></div>
+      <h3>Electrical Installations</h3>
+      <p>Full wiring, sockets, switches, distribution boards, and new builds. Done to the highest safety standards.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><i class="ti ti-tool"></i></div>
+      <h3>Repairs & Maintenance</h3>
+      <p>Fast fault-finding and repairs for homes and businesses. We fix tripped circuits, broken outlets, and more.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><i class="ti ti-device-tv"></i></div>
+      <h3>Appliance Sales</h3>
+      <p>Quality home and commercial appliances — fridges, fans, stabilisers, and more — at great prices.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><i class="ti ti-rotate-clockwise"></i></div>
+      <h3>Rewinding Services</h3>
+      <p>Expert rewinding of electric motors and generators — restoring full performance and extending the lifespan of your equipment.</p>
+    </div>
+  </div>
+</section>
+
+<div class="pricing-section" id="pricing">
+  <div class="pricing-inner">
+    <div class="section-label" style="text-align:center; display:block;">Transparent Pricing</div>
+    <div class="section-title" style="text-align:center;">Simple, Clear Rates</div>
+    <div class="section-sub" style="text-align:center;">No hidden fees. What you see is what you pay.</div>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <h3>Repairs & Maintenance</h3>
+        <div class="price-amount">₦5,000 <span>/ visit</span></div>
+        <p>Quick fix for faults, tripped circuits, and electrical issues.</p>
+        <ul class="price-features">
+          <li><i class="ti ti-check"></i> Fault diagnosis</li>
+          <li><i class="ti ti-check"></i> Minor repairs included</li>
+          <li><i class="ti ti-check"></i> Same-day response</li>
+          <li><i class="ti ti-check"></i> Safety inspection</li>
+        </ul>
+        <a href="#contact"><button class="btn-primary" style="width:100%">Book Now</button></a>
+      </div>
+      <div class="price-card featured">
+        <div class="popular-badge">⭐ Most Popular</div>
+        <h3>Full Installation</h3>
+        <div class="price-amount">₦25,000 <span>/ project</span></div>
+        <p>Complete wiring, sockets, boards, and lighting for new or existing spaces.</p>
+        <ul class="price-features">
+          <li><i class="ti ti-check"></i> Full wiring & sockets</li>
+          <li><i class="ti ti-check"></i> Distribution board setup</li>
+          <li><i class="ti ti-check"></i> Lighting installation</li>
+          <li><i class="ti ti-check"></i> Certificate of compliance</li>
+        </ul>
+        <a href="#contact"><button class="btn-primary" style="width:100%">Book Now</button></a>
+      </div>
+      <div class="price-card">
+        <h3>Appliance Purchase</h3>
+        <div class="price-amount">₦15,000 <span>starting</span></div>
+        <p>Browse and buy quality appliances with optional delivery and installation.</p>
+        <ul class="price-features">
+          <li><i class="ti ti-check"></i> Wide product range</li>
+          <li><i class="ti ti-check"></i> Delivery available</li>
+          <li><i class="ti ti-check"></i> Installation add-on</li>
+          <li><i class="ti ti-check"></i> Warranty included</li>
+        </ul>
+        <a href="#contact"><button class="btn-primary" style="width:100%">Enquire Now</button></a>
+      </div>
+      <div class="price-card">
+        <h3>Motor / Generator Rewinding</h3>
+        <div class="price-amount">₦20,000 <span>starting</span></div>
+        <p>Full rewinding and restoration of electric motors and generators of all sizes.</p>
+        <ul class="price-features">
+          <li><i class="ti ti-check"></i> All motor types</li>
+          <li><i class="ti ti-check"></i> Generator rewinding</li>
+          <li><i class="ti ti-check"></i> Performance testing</li>
+          <li><i class="ti ti-check"></i> Turnaround guarantee</li>
+        </ul>
+        <a href="#contact"><button class="btn-primary" style="width:100%">Book Now</button></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="section-label">Why choose us</div>
+  <div class="section-title">Reasons to Trust YomElect</div>
+  <div class="section-sub" style="margin-bottom:2rem;">We're more than just electricians — we're your neighbours.</div>
+  <div class="why-grid">
+    <div class="why-card">
+      <i class="ti ti-certificate why-icon"></i>
+      <div><h4>Licensed Professionals</h4><p>All work is carried out by certified electricians to the highest safety standards.</p></div>
+    </div>
+    <div class="why-card">
+      <i class="ti ti-clock why-icon"></i>
+      <div><h4>Fast Response</h4><p>We offer same-day and next-day appointments so you're never left waiting.</p></div>
+    </div>
+    <div class="why-card">
+      <i class="ti ti-coin why-icon"></i>
+      <div><h4>Affordable Rates</h4><p>Honest, transparent pricing — no surprises on your invoice, ever.</p></div>
+    </div>
+    <div class="why-card">
+      <i class="ti ti-heart why-icon"></i>
+      <div><h4>Friendly Service</h4><p>We treat every customer like family and leave your space as clean as we found it.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="contact-section" id="contact">
+  <div class="contact-inner">
+    <span class="section-label">Get in touch</span>
+    <div class="section-title">Book a Service or Enquiry</div>
+    <div class="section-sub">Fill in the form below and we'll get back to you within a few hours.</div>
+    <div style="background:#fffbe6; border:1.5px solid #f0e0b0; border-radius:14px; padding:2rem; margin-top:0.5rem;">
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="fname">Full Name</label>
+          <input type="text" id="fname" placeholder="e.g. Ada Johnson">
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" placeholder="e.g. 0801 234 5678">
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="you@example.com">
+        </div>
+        <div class="form-group">
+          <label for="service">Service Needed</label>
+          <select id="service">
+            <option value="">Select a service...</option>
+            <option>Electrical Installation</option>
+            <option>Repairs & Maintenance</option>
+            <option>Appliance Purchase</option>
+            <option>Motor / Generator Rewinding</option>
+            <option>Other / Not Sure</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="date">Preferred Date</label>
+          <input type="date" id="date">
+        </div>
+        <div class="form-group">
+          <label for="location">Your Location / Area</label>
+          <input type="text" id="location" placeholder="e.g. Benin City, Edo">
+        </div>
+        <div class="form-group full">
+          <label for="message">Tell Us More</label>
+          <textarea id="message" placeholder="Describe your electrical issue or what you need..."></textarea>
+        </div>
+      </div>
+      <button class="submit-btn" onclick="submitForm()">
+        <i class="ti ti-send"></i> Send Booking Request
+      </button>
+      <div class="success-msg" id="success-msg">
+        <i class="ti ti-circle-check" style="font-size:1.2rem; vertical-align:-3px; margin-right:6px"></i>
+        Thank you! We've received your request and will be in touch shortly.
+      </div>
+    </div>
+    <div style="display:flex; gap:2rem; justify-content:center; margin-top:2rem; flex-wrap:wrap;">
+      <div style="display:flex; align-items:center; gap:8px; color:#555; font-size:0.9rem;">
+        <i class="ti ti-phone" style="color:#f5a800; font-size:1.2rem;"></i> +234 801 234 5678
+      </div>
+      <div style="display:flex; align-items:center; gap:8px; color:#555; font-size:0.9rem;">
+        <i class="ti ti-mail" style="color:#f5a800; font-size:1.2rem;"></i> hello@yomelect.com
+      </div>
+      <div style="display:flex; align-items:center; gap:8px; color:#555; font-size:0.9rem;">
+        <i class="ti ti-map-pin" style="color:#f5a800; font-size:1.2rem;"></i> Abuja · Edo · Ondo · Lagos
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo"><i class="ti ti-bolt"></i>YomElect Electrical Store</div>
+  <p>Your friendly electrical experts serving Abuja, Edo, Ondo & Lagos, Nigeria.</p>
+  <div class="footer-links">
+    <a href="#services">Services</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#contact">Book Now</a>
+    <a href="tel:+2348012345678">Call Us</a>
+  </div>
+  <div class="footer-bottom">© 2026 YomElect Electrical Store. All rights reserved.</div>
+</footer>
+
+<script>
+function submitForm() {
+  const name = document.getElementById('fname').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const service = document.getElementById('service').value;
+  if (!name || !phone || !service) {
+    alert('Please fill in your name, phone number, and select a service.');
+    return;
+  }
+  document.getElementById('success-msg').style.display = 'block';
+  ['fname','phone','email','service','date','location','message'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el.tagName === 'SELECT') el.selectedIndex = 0;
+    else el.value = '';
+  });
+  document.getElementById('success-msg').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+  });
+});
+</script>
+</body>
+</html>
